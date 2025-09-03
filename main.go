@@ -17,7 +17,14 @@ func main() {
 	http.ListenAndServe(":8080", nil)
 }
 
+func enableCors(w http.ResponseWriter) {
+	w.Header().Set("Access-Control-Allow-Origin", "http://localhost:5173")
+	w.Header().Set("Access-Control-Allow-Methods", "POST")
+	w.Header().Set("Access-Control-Allow-Headers", "Content-Type, Authorization")
+}
+
 func markdown2pdf(w http.ResponseWriter, r *http.Request) {
+	enableCors(w)
 	markdown := goldmark.New(
 		goldmark.WithRenderer(
 			pdf.New(
